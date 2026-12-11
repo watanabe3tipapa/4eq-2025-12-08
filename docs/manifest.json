@@ -1,11 +1,12 @@
 {
-  "name": "地震チェッカー",
+  "name": "地震発生時ダッシュボード",
   "short_name": "地震Chk",
-  "description": "大地震発生時のチェックリスト",
-  "start_url": "/",
+  "description": "地震・停電時のチェックリスト、防災マニュアル、通信診断（オフライン対応）",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#ff6b35",
+  "theme_color": "#ea580c",
   "icons": [
     {
       "src": "icon-192.png",

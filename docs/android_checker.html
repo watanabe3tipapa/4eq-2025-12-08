@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja" data-font="md">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Android: 通信状態診断コード一覧</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#ea580c" />
+<link rel="stylesheet" href="style.css" />
+<script src="app.js"></script>
+<style>.wrap{max-width:760px;margin:0 auto;padding:1rem}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div id="liveRegion" aria-live="polite" style="position:absolute;left:-9999px"></div>
+<main class="wrap" id="main">
+  <a class="back-link btn btn-sm" href="index.html">← ダッシュボードへ戻る</a>
+  <section class="card">
+    <h2>Android: 通信状態診断コード一覧</h2>
+    <p>電話アプリにコードを入力して発信すると、端末情報・電波状態の確認画面が開く場合があります。<strong>対応するコードはメーカー・機種・キャリア・Androidバージョンにより異なります</strong>。反応しないコードは無視してください。</p>
+    <p style="color:var(--danger)"><strong>注意：</strong>表示の確認だけにしましょう。設定変更（特にサービスモード内の項目）は通信に影響する可能性があるため触らないでください。コードはコピーボタンでコピーして電話アプリに貼り付けてください。</p>
+  </section>
+
+  <section class="card" aria-labelledby="common-h">
+    <h2 id="common-h">共通で使われることが多いコード</h2>
+    <table class="data">
+      <thead><tr><th>コード</th><th>内容（目安）</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><pre class="code">*#06#</pre></td><td>IMEI（端末識別番号）の表示</td><td><button type="button" class="btn btn-sm copy" data-code="*#06#">コピー</button></td></tr>
+        <tr><td><pre class="code">*#*#4636#*#*</pre></td><td>テストモード（電話情報・バッテリー情報・使用統計）。一部キャリア/機種では利用不可</td><td><button type="button" class="btn btn-sm copy" data-code="*#*#4636#*#*">コピー</button></td></tr>
+        <tr><td><pre class="code">*#*#1472365#*#*</pre></td><td>GPSテスト（機種依存）</td><td><button type="button" class="btn btn-sm copy" data-code="*#*#1472365#*#*">コピー</button></td></tr>
+        <tr><td><pre class="code">*#*#232339#*#*</pre></td><td>Wi-Fiテスト（機種依存）</td><td><button type="button" class="btn btn-sm copy" data-code="*#*#232339#*#*">コピー</button></td></tr>
+        <tr><td><pre class="code">*#*#232338#*#*</pre></td><td>Wi-Fi MACアドレス表示（機種依存）</td><td><button type="button" class="btn btn-sm copy" data-code="*#*#232338#*#*">コピー</button></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" aria-labelledby="samsung-h">
+    <h2 id="samsung-h">Samsung Galaxy 系</h2>
+    <table class="data">
+      <thead><tr><th>コード</th><th>内容（目安）</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><pre class="code">*#*#197328640#*#*</pre></td><td>サービスモード</td><td><button type="button" class="btn btn-sm copy" data-code="*#*#197328640#*#*">コピー</button></td></tr>
+        <tr><td><pre class="code">*#0011#</pre></td><td>診断情報（セル・電波状態の詳細表示）</td><td><button type="button" class="btn btn-sm copy" data-code="*#0011#">コピー</button></td></tr>
+      </tbody>
+    </table>
+    <small class="note">サービスモード内の設定変更は通信不良の原因になることがあります。表示値（RSRP/RSRQ等）の確認に留めてください。</small>
+  </section>
+
+  <section class="card" aria-labelledby="pixel-h">
+    <h2 id="pixel-h">Google Pixel 系など</h2>
+    <table class="data">
+      <thead><tr><th>コード</th><th>内容（目安）</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><pre class="code">*#*#7262626#*#*</pre></td><td>フィールドテスト（対応機種のみ）</td><td><button type="button" class="btn btn-sm copy" data-code="*#*#7262626#*#*">コピー</button></td></tr>
+        <tr><td><pre class="code">*#*#4636#*#*</pre></td><td>テストモード（電話情報で電波状態を確認）</td><td><button type="button" class="btn btn-sm copy" data-code="*#*#4636#*#*">コピー</button></td></tr>
+      </tbody>
+    </table>
+    <p class="muted">iPhoneの場合は <a href="iphone_checker.html">iPhoneフィールドテストモード起動コード</a> を参照してください。</p>
+    <h3>数値の見方（目安）</h3>
+    <ul>
+      <li>RSRP：-80dBm前後なら良好、-110dBm以下では通信が不安定になりやすい</li>
+      <li>RSRQ：帯域の混雑度。-10dB前後が良好な目安（機種差あり）</li>
+      <li>数値が安定しない・圏外が続く場合は、場所を移動するか、機内モードのオン/オフで再接続を試す</li>
+    </ul>
+  </section>
+</main>
+<script>
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = btn.getAttribute("data-code");
+      if (window.EQ) EQ.copyText(code).then(function (ok) { EQ.announce(ok ? "コピーしました: " + code : "コピーできませんでした: " + code); });
+    });
+  });
+</script>
+</body>
+</html>

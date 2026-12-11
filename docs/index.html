@@ -1,205 +1,651 @@
 <!doctype html>
-<html lang="ja">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>地震発生時ダッシュボード</title>
-        <!-- PWA Manifest -->
-        <link rel="manifest" href="manifest.json" />
-        <meta name="theme-color" content="#ff6b35" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="地震Chk" />
-        <link rel="apple-touch-icon" href="icon-192.png" />
-        <style>
-            * {
-                box-sizing: border-box;
-            }
-            body,
-            html {
-                margin: 0;
-                padding: 0;
-                width: 100%;
-                height: 100%;
-                font-family:
-                    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                    sans-serif;
-                background-color: #f0f0f0;
-            }
-            .grid-container {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                grid-template-rows: 1fr 1fr;
-                width: 100vw;
-                height: 100vh;
-                gap: 10px;
-                padding: 10px;
-            }
-            .grid-item {
-                background-color: #fff;
-                border: 1px solid #ccc;
-                border-radius: 12px;
-                padding: 20px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                text-align: center;
-                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            }
-            .grid-item h2 {
-                margin: 0 0 20px 0;
-                color: #333;
-                font-size: 18px;
-            }
-            .link-button {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                width: 100%;
-                max-width: 200px;
-                padding: 15px 20px;
-                margin: 8px;
-                background-color: #007bff;
-                color: white;
-                text-decoration: none;
-                border-radius: 8px;
-                font-size: 14px;
-                font-weight: 500;
-                transition:
-                    background-color 0.2s,
-                    transform 0.1s;
-            }
-            .link-button:hover {
-                background-color: #0056b3;
-            }
-            .link-button:active {
-                transform: scale(0.98);
-            }
-            .link-button.secondary {
-                background-color: #28a745;
-            }
-            .link-button.secondary:hover {
-                background-color: #1e7e34;
-            }
-            .offline-notice {
-                background-color: #fff3cd;
-                color: #856404;
-                padding: 10px;
-                text-align: center;
-                display: none;
-            }
-            .offline-notice.show {
-                display: block;
-            }
-            .info-text {
-                font-size: 12px;
-                color: #666;
-                margin-top: 15px;
-            }
-            @media (max-width: 600px) {
-                .grid-container {
-                    grid-template-columns: 1fr;
-                    grid-template-rows: repeat(4, 1fr);
-                }
-            }
-        </style>
-    </head>
-    <body>
-        <div class="offline-notice" id="offlineNotice">
-            📴 オフライン mode - タップして開くリンクは使えません
-        </div>
-        <div class="grid-container">
-            <div class="grid-item" id="quadrant1">
-                <h2>quake 地震情報</h2>
-                <a
-                    href="https://earthquake.tenki.jp/bousai/earthquake/"
-                    target="_blank"
-                    rel="noopener"
-                    class="link-button"
-                >
-                    地震情報を見る 🌐
-                </a>
-                <a
-                    href="https://www.jma.go.jp/jma/index.html"
-                    target="_blank"
-                    rel="noopener"
-                    class="link-button secondary"
-                >
-                    気象庁 ▶
-                </a>
-                <p class="info-text">タップすると新しいタブで開きます</p>
-            </div>
-            <div class="grid-item" id="quadrant2">
-                <h2>📡 インターネット診断</h2>
-                <a
-                    href="icchecker.html"
-                    target="_blank"
-                    rel="noopener"
-                    class="link-button"
-                >
-                    接続チェック ▶
-                </a>
-                <p class="info-text">オフラインでも動作します</p>
-            </div>
-            <div class="grid-item" id="quadrant3">
-                <h2>📱 スマホ通信状態</h2>
-                <a
-                    href="iphone_checker.html"
-                    target="_blank"
-                    rel="noopener"
-                    class="link-button"
-                >
-                    状態チェック ▶
-                </a>
-                <p class="info-text">オフラインでも動作します</p>
-            </div>
-            <div class="grid-item" id="quadrant4">
-                <h2>⚡ 停電情報</h2>
-                <a
-                    href="https://teiden-info.hepco.co.jp"
-                    target="_blank"
-                    rel="noopener"
-                    class="link-button"
-                >
-                    停電情報を見る 🌐
-                </a>
-                <a
-                    href="https://denkiyoho.tok-co.co.jp/"
-                    target="_blank"
-                    rel="noopener"
-                    class="link-button secondary"
-                >
-                    北海道電力 ▶
-                </a>
-            </div>
-        </div>
+<html lang="ja" data-font="md">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>地震発生時ダッシュボード</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#ea580c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="地震Chk" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="stylesheet" href="style.css" />
+<script src="app.js"></script>
+</head>
+<body data-alert="normal">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="offline-notice" id="offlineNotice" role="status">📴 オフラインです。外部リンクは開けませんが、チェックリスト・伝言板・備蓄・電話帳・マニュアルは利用できます。</div>
+<div id="liveRegion" class="muted" aria-live="polite" style="position:absolute;left:-9999px"></div>
 
-        <script>
-            // Service Worker 登録
-            if ("serviceWorker" in navigator) {
-                window.addEventListener("load", () => {
-                    navigator.serviceWorker
-                        .register("service-worker.js")
-                        .then((reg) => console.log("SW registered:", reg.scope))
-                        .catch((err) =>
-                            console.log("SW registration failed:", err),
-                        );
-                });
-            }
+<header class="app-header">
+  <div class="header-inner">
+    <div class="app-title">🌋 地震発生時ダッシュボード
+      <small>Version 3.0.0 / 最終更新 2026-12-11 / データは端末内localStorageに保存されます</small>
+    </div>
+    <div class="controls" aria-label="表示設定">
+      <label><span data-i18n="alertLevel">警報レベル</span>
+        <select id="alertSelect" aria-label="緊急度レベル">
+          <option value="normal">通常</option>
+          <option value="advisory">注意報</option>
+          <option value="warning">警報</option>
+          <option value="emergency">特別警報・緊急地震速報</option>
+        </select>
+      </label>
+      <label><span data-i18n="fontSize">文字サイズ</span>
+        <select id="fontSelect" aria-label="文字サイズ">
+          <option value="sm">小</option><option value="md">中</option><option value="lg">大</option>
+        </select>
+      </label>
+      <label><span data-i18n="language">言語 / Language</span>
+        <select id="langSelect" aria-label="言語">
+          <option value="ja">日本語</option>
+          <option value="easy">やさしい日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ko">한국어</option>
+        </select>
+      </label>
+      <button type="button" id="themeToggle">🌙 ダーク</button>
+      <button type="button" id="speakBtn">🔊 <span data-i18n="readAloud">読み上げ</span></button>
+    </div>
+  </div>
+</header>
 
-            // オフライン検出
-            function updateOnlineStatus() {
-                const notice = document.getElementById("offlineNotice");
-                if (!navigator.onLine) {
-                    notice.classList.add("show");
-                } else {
-                    notice.classList.remove("show");
-                }
-            }
-            window.addEventListener("online", updateOnlineStatus);
-            window.addEventListener("offline", updateOnlineStatus);
-            updateOnlineStatus();
-        </script>
-    </body>
+<main id="main">
+  <div class="alert-banner" id="alertBanner" role="status" aria-live="polite">通常時です。緊急速報を受信したら警報レベルを変更してください。</div>
+
+  <nav class="toc" aria-label="ページ内ナビゲーション">
+    <a href="#status" data-i18n="navStatus">状況確認</a>
+    <a href="#checklist" data-i18n="navChecklist">チェックリスト</a>
+    <a href="#phones" data-i18n="navPhones">緊急電話帳</a>
+    <a href="#board" data-i18n="navBoard">伝言板</a>
+    <a href="#stock" data-i18n="navStock">備蓄管理</a>
+    <a href="#family" data-i18n="navFamily">家族・ペットカード</a>
+    <a href="#sources" data-i18n="navSources">地震・停電・交通情報</a>
+    <a href="#diagnostics" data-i18n="navDiag">通信診断</a>
+    <a href="#manual" data-i18n="navManual">防災マニュアル</a>
+  </nav>
+
+  <!-- 状況確認 -->
+  <section class="card" id="status" aria-labelledby="status-h">
+    <h2 id="status-h" data-i18n="navStatus">状況確認</h2>
+    <dl class="kv">
+      <dt>接続状態</dt><dd><span id="onlineState" class="badge badge-ok">オンライン</span></dd>
+      <dt>最終診断</dt><dd id="lastDiag">―（診断ページで接続チェックを実行すると記録されます）</dd>
+      <dt>バッテリー</dt><dd id="batteryInfo">取得中…</dd>
+      <dt>情報更新確認</dt><dd id="pollInfo">未確認</dd>
+    </dl>
+    <div class="row-actions no-print">
+      <button type="button" id="pollBtn" class="btn-primary">🔄 <span data-i18n="pollNow">今すぐ接続を確認</span></button>
+      <label><input type="checkbox" id="pollAuto" /> <span data-i18n="pollAuto">5分ごとに自動確認</span></label>
+      <button type="button" id="notifyBtn">🔔 <span data-i18n="notify">復旧通知を許可</span></button>
+    </div>
+    <small class="note">ポーリングはページを開いている間の接続確認です（接続状態が変わったとき、許可済みなら通知します）。サーバー側プッシュ通知には対応していません。</small>
+
+    <h3 data-i18n="gpsSos">📍 現在地とSOSメッセージ</h3>
+    <p class="muted">位置情報を取得し、家族へのSOS文に使えるテキストを作成します。位置情報は端末外に送信されません。</p>
+    <div class="row-actions no-print">
+      <button type="button" id="gpsBtn" class="btn-info">位置情報を取得</button>
+      <button type="button" id="sosCopyBtn">SOS文をコピー</button>
+    </div>
+    <pre class="output" id="gpsOutput" aria-live="polite">まだ取得していません。</pre>
+    <ul id="batteryAdvice" aria-label="節電アドバイス"></ul>
+  </section>
+
+  <!-- チェックリスト -->
+  <section class="card" id="checklist" aria-labelledby="checklist-h">
+    <h2 id="checklist-h" data-i18n="navChecklist">緊急時チェックリスト</h2>
+    <p><span id="checkProgressText">0 / 0 完了</span></p>
+    <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checkProgressBarWrap"><div class="progress-bar" id="checkProgressBar"></div></div>
+    <div id="checklists"></div>
+    <div class="row-actions no-print">
+      <button type="button" id="checkReset" class="btn-danger">チェックをリセット</button>
+      <button type="button" id="checkSpeak">進捗を読み上げ</button>
+    </div>
+    <small class="note">チェック状態は自動保存されます。最優先は「被害の回避（安全確保）→一次公式情報確認→家族の安否確認→支援要請」です。</small>
+  </section>
+
+  <!-- 緊急電話帳 -->
+  <section class="card" id="phones" aria-labelledby="phones-h">
+    <h2 id="phones-h" data-i18n="navPhones">緊急電話帳</h2>
+    <ul class="tel-list" id="telList"></ul>
+    <div class="form-grid" style="margin-top:.8rem">
+      <label>お住まいの電力エリア（停電時の窓口表示用）
+        <select id="phoneRegion"></select>
+      </label>
+      <label>地域の連絡先を追加（例：自治体・ガス・水道）
+        <span style="display:flex;gap:.4rem"><input type="text" id="customName" placeholder="名称" aria-label="追加する連絡先の名称" /><input type="tel" id="customNumber" placeholder="電話番号" aria-label="追加する電話番号" /></span>
+      </label>
+    </div>
+    <div class="row-actions no-print"><button type="button" id="addContactBtn" class="btn-primary">連絡先を追加</button></div>
+    <p class="muted" id="regionPowerInfo"></p>
+    <small class="note">ガス漏れ・水道の緊急連絡先は自治体・事業者ごとに異なります。上の一覧で登録しておくと、停電時でも素早く発信できます。</small>
+  </section>
+
+  <!-- 伝言板 -->
+  <section class="card" id="board" aria-labelledby="board-h">
+    <h2 id="board-h" data-i18n="navBoard">伝言板（安否メモ）</h2>
+    <form id="boardForm" class="form-grid">
+      <label>名前<input type="text" id="boardName" required autocomplete="name" /></label>
+      <label>安否
+        <select id="boardStatus">
+          <option>無事です</option><option>軽いけがをしています</option><option>避難中です</option><option>支援が必要です</option><option>家族と連絡が取れていません</option>
+        </select>
+      </label>
+      <label class="full">現在地<input type="text" id="boardPlace" placeholder="例：自宅 / 〇〇避難所 / 〇〇駅前" /></label>
+      <label>連絡が取れる手段<input type="text" id="boardContact" placeholder="例：携帯090-… / LINE" /></label>
+      <label>日時<input type="text" id="boardTime" readonly /></label>
+      <label class="full">メッセージ<textarea id="boardMsg" rows="3" placeholder="家族への伝言、今必要なもの など"></textarea></label>
+    </form>
+    <h3>出力テキスト</h3>
+    <pre class="output" id="boardPreview" aria-live="polite"></pre>
+    <div class="row-actions no-print">
+      <button type="button" id="boardSave" class="btn-primary">端末に保存</button>
+      <button type="button" id="boardCopy">コピー</button>
+      <button type="button" id="boardDownload">テキストで出力</button>
+    </div>
+    <h3>保存済みの伝言</h3>
+    <div id="boardList"><p class="muted">保存済みの伝言はありません。</p></div>
+    <small class="note">公式の災害伝言ダイヤル「171」やWeb171と併用してください。保存先はこの端末のみで、外部送信されません。</small>
+  </section>
+
+  <!-- 備蓄管理 -->
+  <section class="card" id="stock" aria-labelledby="stock-h">
+    <h2 id="stock-h" data-i18n="navStock">備蓄管理ツール</h2>
+    <p class="muted">目安（1人3日分）：飲料水9L、非常食3日分、予備電池、モバイルバッテリー等。期限が30日以内・期限切れの品目にアラートを表示します。</p>
+    <div id="stockAlerts" aria-live="polite"></div>
+    <table class="data" aria-label="備蓄一覧">
+      <thead><tr><th>品目</th><th>数量</th><th>単位</th><th>消費期限</th><th>状態</th><th><span class="no-print">操作</span></th></tr></thead>
+      <tbody id="stockBody"></tbody>
+    </table>
+    <form id="stockForm" class="form-grid no-print">
+      <label>品目<input type="text" id="stockName" required placeholder="例：飲料水" /></label>
+      <label>数量<input type="number" id="stockQty" required min="0" step="any" value="1" /></label>
+      <label>単位<input type="text" id="stockUnit" placeholder="L / 個 / 日分 など" /></label>
+      <label>消費期限<input type="date" id="stockExpiry" /></label>
+      <div class="full row-actions"><button type="submit" class="btn-primary">追加する</button></div>
+    </form>
+  </section>
+
+  <!-- 家族・ペットカード -->
+  <section class="card" id="family" aria-labelledby="family-h">
+    <h2 id="family-h" data-i18n="navFamily">家族・ペット情報カード（避難所提出用）</h2>
+    <form id="familyForm" class="form-grid">
+      <label>代表者氏名<input type="text" id="famName" autocomplete="name" /></label>
+      <label>代表者連絡先<input type="tel" id="famTel" autocomplete="tel" /></label>
+      <label>住所<input type="text" id="famAddress" autocomplete="street-address" /></label>
+      <label>避難場所<input type="text" id="famShelter" placeholder="自治体指定の避難所名" /></label>
+      <label>家族の集合場所<input type="text" id="famMeeting" /></label>
+      <label>ペット（種類・名前・特徴）<input type="text" id="famPet" placeholder="例：柴犬・モモ・赤い首輪" /></label>
+      <label class="full">家族構成・配慮事項（乳幼児、高齢者、常備薬、アレルギー等）
+        <textarea id="famNotes" rows="3"></textarea></label>
+    </form>
+    <pre class="output" id="familyPreview" aria-live="polite"></pre>
+    <div class="row-actions no-print">
+      <button type="button" id="famSave" class="btn-primary">保存</button>
+      <button type="button" id="famCopy">テキストをコピー</button>
+      <button type="button" onclick="window.print()">印刷する</button>
+    </div>
+    <small class="note">情報は端末内にのみ保存されます。避難所提出時は、提出先の指示に従って必要な範囲だけ共有してください。</small>
+  </section>
+
+  <!-- 情報源 -->
+  <section class="card" id="sources" aria-labelledby="sources-h">
+    <h2 id="sources-h" data-i18n="navSources">地震・停電・交通・自治体情報</h2>
+
+    <h3>🌋 地震情報</h3>
+    <div class="link-grid">
+      <a class="btn btn-primary" href="https://earthquake.tenki.jp/bousai/earthquake/" target="_blank" rel="noopener">地震情報（tenki.jp）🌐</a>
+      <a class="btn" href="https://www.jma.go.jp/jma/index.html" target="_blank" rel="noopener">気象庁 ▶</a>
+      <a class="btn" href="https://www.nhk.or.jp/kishou/" target="_blank" rel="noopener">NHK 気象・防災 ▶</a>
+      <a class="btn" href="https://www.kmoni.bosai.go.jp/" target="_blank" rel="noopener">NIED 強震モニタ ▶</a>
+      <a class="btn" href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener">USGS（海外向け地震情報）▶</a>
+      <a class="btn" href="https://emg.yahoo.co.jp/" target="_blank" rel="noopener">Yahoo!防災速報 ▶</a>
+    </div>
+
+    <h3>⚡ 停電情報（全国10エリア）</h3>
+    <label>電力エリア
+      <select id="powerRegion" aria-label="電力エリアを選択"></select>
+    </label>
+    <p id="powerInfo" style="margin:.5rem 0"></p>
+    <div class="link-grid">
+      <a class="btn btn-primary" id="outageLink" href="https://teiden-info.hepco.co.jp" target="_blank" rel="noopener">選択エリアの停電情報を見る 🌐</a>
+      <a class="btn" id="demandLink" href="https://denkiyoho.hepco.co.jp/area_forecast.html" target="_blank" rel="noopener">でんき予報（需給情報）▶</a>
+    </div>
+    <small class="note">新電力と契約している場合も、停電情報はお住まいのエリアの送配電事業者のページで確認してください。</small>
+
+    <h3>🚃 交通情報</h3>
+    <div class="link-grid" id="transportLinks"></div>
+
+    <h3>🏛️ 自治体防災ページ（都道府県→市区町村）</h3>
+    <div class="form-grid">
+      <label>都道府県<select id="prefSelect" aria-label="都道府県を選択"></select></label>
+      <label>市区町村<input type="text" id="cityInput" placeholder="例：札幌市中央区" /></label>
+    </div>
+    <div class="row-actions">
+      <a class="btn btn-primary" id="prefLink" href="https://www.pref.hokkaido.lg.jp/" target="_blank" rel="noopener">都道府県公式サイト ▶</a>
+      <a class="btn" id="cityDisasterLink" href="#" target="_blank" rel="noopener">市区町村の防災・避難所情報を検索 ▶</a>
+      <a class="btn" id="citySearchLink" href="#" target="_blank" rel="noopener">自治体の最新情報を検索 ▶</a>
+    </div>
+    <small class="note">市区町村公式の防災ページのURLは自治体ごとに異なるため、選択内容から検索リンクを生成します。見つけた公式ページはブックマークしておくことを推奨します。</small>
+  </section>
+
+  <!-- 診断 -->
+  <section class="card" id="diagnostics" aria-labelledby="diag-h">
+    <h2 id="diag-h" data-i18n="navDiag">通信診断</h2>
+    <div class="grid">
+      <div>
+        <h3>📡 インターネット診断</h3>
+        <p class="muted">接続確認・簡易スピードテスト・診断履歴ログ（端末内に最大100件保存）</p>
+        <a class="btn btn-primary" href="icchecker.html">接続チェック／速度測定 ▶</a>
+      </div>
+      <div>
+        <h3>📱 スマホ通信状態</h3>
+        <p class="muted">iPhoneフィールドテスト／Android診断コード一覧</p>
+        <a class="btn" href="iphone_checker.html">iPhone ▶</a>
+        <a class="btn" href="android_checker.html">Android ▶</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- マニュアル -->
+  <section class="card" id="manual" aria-labelledby="manual-h">
+    <h2 id="manual-h" data-i18n="navManual">防災マニュアル（オフライン閲覧可）</h2>
+    <div class="link-grid">
+      <a class="btn" href="manual.html#paper">備えとIT設定・確認リスト ▶</a>
+      <a class="btn" href="manual.html#kit72">家庭用72時間キット ▶</a>
+      <a class="btn" href="manual.html#yahoo">Yahoo!防災サービス ▶</a>
+      <a class="btn" href="manual.html#settings">iOS / Android設定手順 ▶</a>
+    </div>
+    <small class="note">このページを一度開けば、次回からはオフライン（PWAキャッシュ）でも読めます。</small>
+  </section>
+</main>
+
+<footer>
+  <p>地震発生時ダッシュボード v3.0.0（2026-12-11更新）｜外部リンクは公式情報を優先してください。入力データは端末のlocalStorageにのみ保存され、外部送信されません。</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- 多言語（主要UIのみ） ---------- */
+  var I18N = {
+    ja: { alertLevel:"警報レベル", fontSize:"文字サイズ", language:"言語 / Language", readAloud:"読み上げ", navStatus:"状況確認", navChecklist:"チェックリスト", navPhones:"緊急電話帳", navBoard:"伝言板", navStock:"備蓄管理", navFamily:"家族・ペット情報", navSources:"地震・停電・交通情報", navDiag:"通信診断", navManual:"防災マニュアル", pollNow:"今すぐ接続を確認", pollAuto:"5分ごとに自動確認", notify:"復旧通知を許可", gpsSos:"📍 現在地とSOSメッセージ" },
+    easy: { alertLevel:"けいほうレベル", fontSize:"もじの おおきさ", language:"ことば / Language", readAloud:"よみあげ", navStatus:"じょうきょうの かくにん", navChecklist:"チェックリスト", navPhones:"きんきゅうでんわちょう", navBoard:"でんごんばん", navStock:"びちくの かんり", navFamily:"かぞく・ペットの じょうほう", navSources:"じしん・ていでん・こうつうの じょうほう", navDiag:"つうしんの かくにん", navManual:"ぼうさいマニュアル", pollNow:"つながるか かくにんする", pollAuto:"5ふんごとに かくにんする", notify:"つながったとき しらせて", gpsSos:"📍 いまいる ばしょと SOS" },
+    en: { alertLevel:"Alert level", fontSize:"Font size", language:"Language", readAloud:"Read aloud", navStatus:"Status", navChecklist:"Checklist", navPhones:"Emergency contacts", navBoard:"Message board", navStock:"Supplies", navFamily:"Family & pets", navSources:"Earthquake / outage / traffic", navDiag:"Diagnostics", navManual:"Preparedness manual", pollNow:"Check connection now", pollAuto:"Auto-check every 5 min", notify:"Allow recovery notice", gpsSos:"📍 Location & SOS message" },
+    zh: { alertLevel:"警报等级", fontSize:"字体大小", language:"语言", readAloud:"朗读", navStatus:"状況確認", navChecklist:"检查清单", navPhones:"紧急电话簿", navBoard:"留言板", navStock:"储备管理", navFamily:"家人与宠物信息", navSources:"地震/停电/交通信息", navDiag:"通信诊断", navManual:"防灾手册", pollNow:"立即检查连接", pollAuto:"每5分钟自动确认", notify:"允许恢复通知", gpsSos:"📍 当前位置与SOS信息" },
+    ko: { alertLevel:"경보 레벨", fontSize:"글자 크기", language:"언어", readAloud:"읽어주기", navStatus:"상황 확인", navChecklist:"체크리스트", navPhones:"긴급 전화번호부", navBoard:"전언판", navStock:"비축 관리", navFamily:"가족·반려동물 정보", navSources:"지진·정전·교통 정보", navDiag:"통신 진단", navManual:"방재 매뉴얼", pollNow:"지금 연결 확인", pollAuto:"5분마다 자동 확인", notify:"복구 알림 허용", gpsSos:"📍 현재 위치와 SOS 메시지" }
+  };
+  function applyLang(lang) {
+    var dict = I18N[lang] || I18N.ja;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.documentElement.lang = lang === "easy" ? "ja" : lang;
+    EQ.set("lang", lang);
+  }
+  var langSel = $("langSelect");
+  langSel.value = EQ.get("lang", "ja");
+  langSel.addEventListener("change", function () { applyLang(langSel.value); EQ.announce("言語を切り替えました: " + langSel.value); });
+  applyLang(langSel.value);
+
+  /* ---------- 警報レベル ---------- */
+  var alertTexts = {
+    normal: "通常時です。緊急速報を受信したら警報レベルを変更してください。",
+    advisory: "注意報：公式情報と当日の行動計画（避難ルート・持ち出し品・充電）を確認してください。",
+    warning: "警報：直ちに安全を確保し、自治体・気象庁の最新情報に従って避難準備を進めてください。",
+    emergency: "特別警報・緊急地震速報：命を守る行動を最優先に。丈夫な机の下など安全な場所へ避難してください。"
+  };
+  var alertSel = $("alertSelect");
+  function applyAlert(v) {
+    document.body.setAttribute("data-alert", v);
+    $("alertBanner").textContent = alertTexts[v] || alertTexts.normal;
+    alertSel.value = v;
+    EQ.set("alert", v);
+  }
+  alertSel.addEventListener("change", function () { applyAlert(alertSel.value); });
+  applyAlert(EQ.get("alert", "normal"));
+
+  /* ---------- 読み上げ ---------- */
+  $("speakBtn").addEventListener("click", function () {
+    var text = $("alertBanner").textContent + " 接続状態は" + (navigator.onLine ? "オンライン" : "オフライン") + "です。" + $("checkProgressText").textContent + "。" + $("batteryInfo").textContent;
+    if (!EQ.speak(text)) EQ.announce("この端末では音声読み上げに対応していません。");
+  });
+
+  /* ---------- 最終診断 ---------- */
+  var hist = EQ.get("diagHistory", []);
+  if (hist.length) {
+    var last = hist[hist.length - 1];
+    $("lastDiag").textContent = new Date(last.ts).toLocaleString() + " … " + last.label + (last.ms != null ? "（" + last.ms + "ms）" : "");
+  }
+
+  /* ---------- バッテリー ---------- */
+  function renderBattery(level, charging) {
+    var pct = Math.round(level * 100);
+    $("batteryInfo").textContent = "残量 " + pct + "%" + (charging ? "（充電中）" : "（放電中）");
+    var tips = [];
+    if (!charging && level <= 0.2) tips = ["残量が少ないです。画面の明るさを下げ、不要な通信（Wi-Fi/モバイルデータ/位置情報）を切ってください。", "モバイルバッテリーがあれば今のうちに接続してください。", "家族への安否連絡は短く早めに。伝言板テキストを先に作っておくと再送信が不要です。"];
+    else if (!charging && level <= 0.5) tips = ["節電モード（低電力モード / バッテリーセーバー）をONにしてください。", "画面の自動ロックを短くし、明るさを下げてください。定期確認は30分間隔に間引くと消費を抑えられます。"];
+    else tips = ["こまめな充電が可能なうちに満量にしておくと安心です。", "LEDライトやラジオなど電池式の情報源も併用するとスマホの消費を抑えられます。"];
+    $("batteryAdvice").innerHTML = tips.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  }
+  if (navigator.getBattery) {
+    navigator.getBattery().then(function (b) {
+      renderBattery(b.level, b.charging);
+      b.addEventListener("levelchange", function () { renderBattery(b.level, b.charging); });
+      b.addEventListener("chargingchange", function () { renderBattery(b.level, b.charging); });
+    }).catch(function () { $("batteryInfo").textContent = "取得できませんでした（このブラウザ未対応）。端末の設定で残量を確認してください。"; });
+  } else {
+    $("batteryInfo").textContent = "取得できませんでした（このブラウザ未対応）。端末の設定で残量を確認してください。";
+  }
+
+  /* ---------- GPS / SOS ---------- */
+  var lastCoords = null;
+  $("gpsBtn").addEventListener("click", function () {
+    if (!("geolocation" in navigator)) { $("gpsOutput").textContent = "位置情報に対応していません。"; return; }
+    $("gpsOutput").textContent = "位置情報を取得中…";
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      lastCoords = pos.coords;
+      var lat = pos.coords.latitude.toFixed(6), lon = pos.coords.longitude.toFixed(6);
+      var acc = pos.coords.accuracy ? Math.round(pos.coords.accuracy) + "m" : "不明";
+      $("gpsOutput").textContent = "緯度: " + lat + "\n経度: " + lon + "\n精度: 約" + acc + "\n地図: https://www.google.com/maps?q=" + lat + "," + lon;
+      EQ.announce("位置情報を取得しました。");
+    }, function (err) {
+      $("gpsOutput").textContent = "取得できませんでした（" + (err.message || "許可が必要です") + "）。設定で位置情報を許可して再試行してください。";
+    }, { enableHighAccuracy: true, timeout: 15000 });
+  });
+  $("sosCopyBtn").addEventListener("click", function () {
+    var text = lastCoords
+      ? "SOS 現在地は 緯度" + lastCoords.latitude.toFixed(6) + " 経度" + lastCoords.longitude.toFixed(6) + " です。助けが必要です。位置情報: https://www.google.com/maps?q=" + lastCoords.latitude.toFixed(6) + "," + lastCoords.longitude.toFixed(6)
+      : "SOS 助けが必要です。現在地はまだ取得できていません（近くの目印：" + ($("boardPlace").value || "未入力") + "）。";
+    EQ.copyText(text).then(function (ok) { EQ.announce(ok ? "SOS文をコピーしました。" : "コピーできませんでした。手動で選択してコピーしてください。"); });
+  });
+
+  /* ---------- ポーリング / 通知 ---------- */
+  var pollTimer = null, lastPollOnline = null;
+  function pollOnce(manual) {
+    var img = new Image();
+    var to = setTimeout(function () { finish(false); }, 6000);
+    function finish(ok) {
+      clearTimeout(to);
+      var now = new Date();
+      $("pollInfo").textContent = now.toLocaleString() + " … " + (ok ? "接続OK" : "接続NG");
+      EQ.set("pollLast", { ts: now.getTime(), ok: ok });
+      if (lastPollOnline !== null && ok !== lastPollOnline && ok && "Notification" in window && Notification.permission === "granted") {
+        try { new Notification("地震ダッシュボード", { body: "インターネット接続が回復しました。" + now.toLocaleTimeString() }); } catch (e) {}
+      }
+      lastPollOnline = ok;
+      if (manual) EQ.announce(ok ? "接続確認OKです。" : "接続できませんでした。");
+    }
+    img.onload = function () { finish(true); };
+    img.onerror = function () { finish(false); };
+    img.src = "https://www.cloudflare.com/favicon.ico?_t=" + Date.now();
+  }
+  $("pollBtn").addEventListener("click", function () { pollOnce(true); });
+  $("pollAuto").addEventListener("change", function () {
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    if ($("pollAuto").checked) { pollTimer = setInterval(function () { pollOnce(false); }, 5 * 60 * 1000); pollOnce(false); }
+  });
+  $("notifyBtn").addEventListener("click", function () {
+    if (!("Notification" in window)) { EQ.announce("この端末では通知に対応していません。"); return; }
+    Notification.requestPermission().then(function (p) {
+      EQ.announce(p === "granted" ? "復旧通知を許可しました。ページを開いている間、接続回復時に通知します。" : "通知は許可されませんでした。");
+    });
+  });
+  var savedPoll = EQ.get("pollLast", null);
+  if (savedPoll) $("pollInfo").textContent = new Date(savedPoll.ts).toLocaleString() + " … " + (savedPoll.ok ? "接続OK" : "接続NG") + "（前回）";
+
+  /* ---------- チェックリスト ---------- */
+  var CHECK_GROUPS = [
+    { title: "家族安否確認", items: ["自分と家族の身の安全を確認した", "家族と連絡が取れた（171 / メッセンジャー等）", "家族の集合場所と連絡手段を共有した", "ペットの安全と居場所を確認した"] },
+    { title: "避難準備", items: ["避難ルートと避難場所を確認した", "非常持出袋（3日分）を持参した", "現金・保険証等のコピー・常備薬を持参した", "ガス・水道・電気の元栓/ブレーカー位置を家族で共有した", "夜間/暗所でも行動できるようライトを用意した"] },
+    { title: "停電対応", items: ["スマホを充電し、節電モードにした", "モバイルバッテリーとケーブルを用意した", "懐中電灯/ヘッドランプと予備電池を用意した", "ラジオで公式情報を受信できる状態にした", "冷蔵庫の開閉回数を最小限にした", "ろうそく等は使わずLED照明にした（一酸化炭素・火災防止）"] },
+    { title: "直前チェック（paper.md）", items: ["スマホ緊急速報ON", "バッテリー満充電", "家族の位置共有ON", "重要ページのスクリーンショット保存"] }
+  ];
+  var checkState = EQ.get("checklist", {});
+  function renderChecklists() {
+    var html = "", idx = 0, total = 0, done = 0;
+    CHECK_GROUPS.forEach(function (g, gi) {
+      html += "<fieldset><legend>" + g.title + "</legend>";
+      g.items.forEach(function (item) {
+        var id = "chk-" + gi + "-" + idx;
+        var checked = !!checkState[id];
+        html += '<label class="check-item"><input type="checkbox" data-check="' + id + '"' + (checked ? " checked" : "") + '><span>' + item + "</span></label>";
+        total++; if (checked) done++;
+        idx++;
+      });
+      html += "</fieldset>";
+    });
+    $("checklists").innerHTML = html;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    $("checkProgressText").textContent = done + " / " + total + " 完了（" + pct + "%）";
+    $("checkProgressBar").style.width = pct + "%";
+    $("checkProgressBarWrap").setAttribute("aria-valuenow", pct);
+    document.querySelectorAll("[data-check]").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        checkState[cb.getAttribute("data-check")] = cb.checked;
+        EQ.set("checklist", checkState);
+        renderChecklists();
+      });
+    });
+  }
+  renderChecklists();
+  $("checkReset").addEventListener("click", function () {
+    if (confirm("チェック状態をすべてリセットしますか？")) { checkState = {}; EQ.set("checklist", {}); renderChecklists(); }
+  });
+  $("checkSpeak").addEventListener("click", function () {
+    if (!EQ.speak("チェックリストは" + $("checkProgressText").textContent + "です。")) EQ.announce("音声読み上げに対応していません。");
+  });
+
+  /* ---------- 地域データ（10電力 + 交通 + 都道府県） ---------- */
+  var POWER = [
+    { id:"hokkaido", name:"北海道（北海道電力ネットワーク）", outage:"https://teiden-info.hepco.co.jp", demand:"https://denkiyoho.hepco.co.jp/area_forecast.html", note:"北海道" },
+    { id:"tohoku", name:"東北（東北電力ネットワーク）", outage:"https://nw.tohoku-epco.co.jp/teideninfo/", demand:"https://setsuden.nw.tohoku-epco.co.jp/graph.html", note:"青森・岩手・宮城・秋田・山形・福島・新潟" },
+    { id:"tokyo", name:"東京（東京電力パワーグリッド）", outage:"https://teideninfo.tepco.co.jp/", demand:"https://tepco.co.jp/forecast/index-j.html", note:"茨城・栃木・群馬・埼玉・千葉・東京・神奈川・山梨・静岡" },
+    { id:"chubu", name:"中部（中部電力パワーグリッド）", outage:"https://teiden.powergrid.chuden.co.jp/p/", demand:"https://powergrid.chuden.co.jp/denkiyoho/", note:"愛知・岐阜・三重・静岡・長野" },
+    { id:"hokuriku", name:"北陸（北陸電力送配電）", outage:"https://rikuden.co.jp/nw/teiden/otj010.html", demand:"https://rikuden.co.jp/nw/denki-yoho/index.html", note:"富山・石川・福井・岐阜（一部）" },
+    { id:"kansai", name:"関西（関西電力送配電）", outage:"https://kansai-td.co.jp/teiden-info/index.php", demand:"https://kansai-td.co.jp/denkiyoho/index.html", note:"滋賀・京都・大阪・兵庫・奈良・和歌山など" },
+    { id:"chugoku", name:"中国（中国電力ネットワーク）", outage:"https://teideninfo.energia.co.jp/", demand:"https://energia.co.jp/nw/jukyuu/", note:"鳥取・島根・岡山・広島・山口" },
+    { id:"shikoku", name:"四国（四国電力送配電）", outage:"https://yonden.co.jp/nw/teiden-info/index.html", demand:"https://yonden.co.jp/nw/denkiyoho/index.html", note:"香川・愛媛・徳島・高知" },
+    { id:"kyushu", name:"九州（九州電力送配電）", outage:"https://kyuden.co.jp/td_teiden_map/index.php/map/", demand:"https://kyuden.co.jp/td_power_usages/pc.html", note:"福岡・佐賀・長崎・大分・熊本・宮崎・鹿児島" },
+    { id:"okinawa", name:"沖縄（沖縄電力）", outage:"https://okidenmail.jp/bosai/info/index.html", demand:"https://okiden.co.jp/denki2/index.html", note:"沖縄県" }
+  ];
+  var TRANSPORT = [
+    ["JR北海道 運行情報", "https://www.jrhokkaido.co.jp/lineinfo.html"],
+    ["JR東日本 運行情報", "https://traininfo.jreast.co.jp/"],
+    ["JR東海 運行情報", "https://traininfo.jr-central.co.jp/"],
+    ["JR西日本 運行情報", "https://trafficinfo.westjr.co.jp/"],
+    ["JR四国 運行情報", "https://www.jr-shikoku.co.jp/"],
+    ["JR九州 運行情報", "https://www.jrkyushu.co.jp/"],
+    ["JAL 運航情報", "https://www.jal.co.jp/"],
+    ["ANA 運航情報", "https://www.ana.co.jp/"],
+    ["NEXCO東日本", "https://www.driveplaza.com/"],
+    ["NEXCO中日本", "https://www.c-nexco.co.jp/"],
+    ["NEXCO西日本", "https://www.highway.go.jp/"]
+  ];
+  var PREFS = ["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"];
+  var PREF_URL = { "北海道":"https://www.pref.hokkaido.lg.jp/", "東京都":"https://www.metro.tokyo.lg.jp/", "大阪府":"https://www.pref.osaka.lg.jp/", "京都府":"https://www.pref.kyoto.lg.jp/" };
+  var PREF_SLUG = { "北海道":"hokkaido","青森県":"aomori","岩手県":"iwate","宮城県":"miyagi","秋田県":"akita","山形県":"yamagata","福島県":"fukushima","茨城県":"ibaraki","栃木県":"tochigi","群馬県":"gunma","埼玉県":"saitama","千葉県":"chiba","神奈川県":"kanagawa","新潟県":"niigata","富山県":"toyama","石川県":"ishikawa","福井県":"fukui","山梨県":"yamanashi","長野県":"nagano","岐阜県":"gifu","静岡県":"shizuoka","愛知県":"aichi","三重県":"mie","滋賀県":"shiga","奈良県":"nara","和歌山県":"wakayama","鳥取県":"tottori","島根県":"shimane","岡山県":"okayama","広島県":"hiroshima","山口県":"yamaguchi","徳島県":"tokushima","香川県":"kagawa","愛媛県":"ehime","高知県":"kochi","福岡県":"fukuoka","佐賀県":"saga","長崎県":"nagasaki","熊本県":"kumamoto","大分県":"oita","宮崎県":"miyazaki","鹿児島県":"kagoshima","沖縄県":"okinawa" };
+  function prefUrl(name) {
+    if (PREF_URL[name]) return PREF_URL[name];
+    var slug = PREF_SLUG[name];
+    if (!slug) return "https://www.google.com/search?q=" + encodeURIComponent(name + " 公式サイト");
+    return "https://www.pref." + slug + ".lg.jp/";
+  }
+
+  function fillSelect(sel, items, valueKey, labelKey) {
+    sel.innerHTML = items.map(function (it) { return '<option value="' + it[valueKey] + '">' + it[labelKey] + "</option>"; }).join("");
+  }
+  fillSelect($("powerRegion"), POWER, "id", "name");
+  fillSelect($("phoneRegion"), POWER, "id", "name");
+  var savedRegion = EQ.get("region", "hokkaido");
+  $("powerRegion").value = savedRegion; $("phoneRegion").value = savedRegion;
+  function applyPower(id) {
+    var p = POWER.find(function (x) { return x.id === id; }) || POWER[0];
+    $("outageLink").href = p.outage;
+    $("demandLink").href = p.demand;
+    $("powerInfo").innerHTML = "<strong>" + p.name + "</strong>（対象： " + p.note + "）";
+    $("regionPowerInfo").textContent = "停電時は「" + p.name + "」の停電情報を確認してください。";
+    $("powerRegion").value = id; $("phoneRegion").value = id;
+    EQ.set("region", id);
+  }
+  $("powerRegion").addEventListener("change", function () { applyPower($("powerRegion").value); });
+  $("phoneRegion").addEventListener("change", function () { applyPower($("phoneRegion").value); });
+  applyPower(savedRegion);
+
+  $("transportLinks").innerHTML = TRANSPORT.map(function (t) {
+    return '<a class="btn" href="' + t[1] + '" target="_blank" rel="noopener">' + t[0] + " ▶</a>";
+  }).join("");
+
+  $("prefSelect").innerHTML = PREFS.map(function (p) { return '<option value="' + p + '">' + p + "</option>"; }).join("");
+  var savedPref = EQ.get("pref", "北海道");
+  $("prefSelect").value = PREFS.indexOf(savedPref) >= 0 ? savedPref : "北海道";
+  function applyPref() {
+    var pref = $("prefSelect").value, city = $("cityInput").value.trim();
+    EQ.set("pref", pref); EQ.set("city", city);
+    $("prefLink").href = prefUrl(pref);
+    var q1 = encodeURIComponent(pref + " " + city + " 防災 避難所");
+    var q2 = encodeURIComponent(pref + " " + city + " 防災 最新情報");
+    $("cityDisasterLink").href = "https://www.google.com/search?q=" + q1;
+    $("citySearchLink").href = "https://www.google.com/search?q=" + q2;
+  }
+  $("prefSelect").addEventListener("change", applyPref);
+  $("cityInput").addEventListener("input", applyPref);
+  $("cityInput").value = EQ.get("city", "");
+  applyPref();
+
+  /* ---------- 緊急電話帳 ---------- */
+  var BASE_TELS = [
+    ["警察（事件・事故）", "110"],
+    ["消防・救急", "119"],
+    ["海上保安庁", "118"],
+    ["救急相談センター", "#7119"],
+    ["こども医療相談", "#8000"],
+    ["災害伝言ダイヤル（171ガイダンス）", "171"],
+    ["気象庁 天気相談所（北陸・関東甲信・東海の天気案内）", "03-5422-1018"]
+  ];
+  var customTels = EQ.get("customTels", []);
+  function renderTels() {
+    var html = BASE_TELS.map(function (t) {
+      return "<li><span>" + t[0] + '</span><a class="tel-number" href="tel:' + t[1].replace("#", "%23") + '">' + t[1] + "</a></li>";
+    }).join("");
+    html += customTels.map(function (t, i) {
+      return "<li><span>" + t.name + ' <button type="button" class="btn btn-sm btn-danger" data-del-tel="' + i + '" aria-label="削除">削除</button></span><a class="tel-number" href="tel:' + t.number.replace(/[^0-9+#]/g, "").replace("#", "%23") + '">' + t.number + "</a></li>";
+    }).join("");
+    html += '<li><span>災害伝言板 Web171</span><a class="btn btn-sm" href="https://www.web171.jp/" target="_blank" rel="noopener">開く ▶</a></li>';
+    $("telList").innerHTML = html;
+    document.querySelectorAll("[data-del-tel]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        customTels.splice(Number(b.getAttribute("data-del-tel")), 1);
+        EQ.set("customTels", customTels); renderTels();
+      });
+    });
+  }
+  renderTels();
+  $("addContactBtn").addEventListener("click", function () {
+    var name = $("customName").value.trim(), num = $("customNumber").value.trim();
+    if (!name || !num) { EQ.announce("名称と電話番号を入力してください。"); return; }
+    customTels.push({ name: name, number: num });
+    EQ.set("customTels", customTels);
+    $("customName").value = ""; $("customNumber").value = "";
+    renderTels();
+  });
+
+  /* ---------- 伝言板 ---------- */
+  var boardItems = EQ.get("board", []);
+  function boardText() {
+    var time = $("boardTime").value || new Date().toLocaleString();
+    return "【安否伝言】\n名前: " + ($("boardName").value || "（未入力）") + "\n安否: " + $("boardStatus").value + "\n現在地: " + ($("boardPlace").value || "（未入力）") + "\n連絡手段: " + ($("boardContact").value || "（未入力）") + "\n日時: " + time + "\nメッセージ: " + ($("boardMsg").value || "（なし）");
+  }
+  function refreshBoard() {
+    $("boardTime").value = new Date().toLocaleString();
+    $("boardPreview").textContent = boardText();
+    if (!boardItems.length) { $("boardList").innerHTML = '<p class="muted">保存済みの伝言はありません。</p>'; return; }
+    $("boardList").innerHTML = boardItems.map(function (b, i) {
+      return '<pre class="output">' + b.replace(/</g, "&lt;") + '\n</pre><div class="row-actions"><button type="button" class="btn btn-sm" data-copy-board="' + i + '">コピー</button><button type="button" class="btn btn-sm btn-danger" data-del-board="' + i + '">削除</button></div>';
+    }).join("");
+    document.querySelectorAll("[data-copy-board]").forEach(function (btn) {
+      btn.addEventListener("click", function () { EQ.copyText(boardItems[Number(btn.getAttribute("data-copy-board"))]); });
+    });
+    document.querySelectorAll("[data-del-board]").forEach(function (btn) {
+      btn.addEventListener("click", function () { boardItems.splice(Number(btn.getAttribute("data-del-board")), 1); EQ.set("board", boardItems); refreshBoard(); });
+    });
+  }
+  ["boardName","boardStatus","boardPlace","boardContact","boardMsg"].forEach(function (id) {
+    $(id).addEventListener("input", function () { $("boardPreview").textContent = boardText(); });
+  });
+  $("boardSave").addEventListener("click", function () {
+    boardItems.unshift(boardText()); EQ.set("board", boardItems); refreshBoard(); EQ.announce("伝言を保存しました。");
+  });
+  $("boardCopy").addEventListener("click", function () { EQ.copyText(boardText()).then(function () { EQ.announce("コピーしました。"); }); });
+  $("boardDownload").addEventListener("click", function () { EQ.downloadText("安否伝言.txt", boardText()); });
+  refreshBoard();
+
+  /* ---------- 備蓄管理 ---------- */
+  var stockItems = EQ.get("stock", null);
+  if (!stockItems) {
+    stockItems = [
+      { name: "飲料水（成人1人・3日分）", qty: 9, unit: "L", expiry: "" },
+      { name: "非常食（成人1人・3日分）", qty: 3, unit: "日分", expiry: "" },
+      { name: "予備電池（単三/単四）", qty: 4, unit: "本", expiry: "" },
+      { name: "モバイルバッテリー", qty: 1, unit: "個", expiry: "" }
+    ];
+    EQ.set("stock", stockItems);
+  }
+  function expiryState(expiry) {
+    if (!expiry) return { label: "期限未設定", cls: "badge-info" };
+    var days = Math.ceil((new Date(expiry + "T00:00:00") - new Date(new Date().toDateString())) / 86400000);
+    if (days < 0) return { label: "期限切れ（" + Math.abs(days) + "日経過）", cls: "badge-danger" };
+    if (days <= 30) return { label: "期限まで" + days + "日 ⚠️", cls: "badge-warn" };
+    return { label: "残り" + days + "日", cls: "badge-ok" };
+  }
+  function renderStock() {
+    var alerts = [];
+    $("stockBody").innerHTML = stockItems.map(function (s, i) {
+      var st = expiryState(s.expiry);
+      if (st.cls !== "badge-ok" && st.cls !== "badge-info") alerts.push(s.name + "： " + st.label);
+      return "<tr><td>" + s.name.replace(/</g, "&lt;") + "</td><td>" + s.qty + "</td><td>" + s.unit.replace(/</g, "&lt;") + "</td><td>" + (s.expiry || "―") + '</td><td><span class="badge ' + st.cls + '">' + st.label + '</span></td><td class="no-print"><button type="button" class="btn btn-sm" data-stock-minus="' + i + '" aria-label="1減らす">−</button> <button type="button" class="btn btn-sm" data-stock-plus="' + i + '" aria-label="1増やす">＋</button> <button type="button" class="btn btn-sm btn-danger" data-stock-del="' + i + '">削除</button></td></tr>';
+    }).join("") || '<tr><td colspan="6" class="muted">備蓄が登録されていません。</td></tr>';
+    $("stockAlerts").innerHTML = alerts.length
+      ? '<p class="badge badge-warn" style="white-space:normal">⚠️ ' + alerts.join(" ／ ") + "</p>"
+      : '<p class="muted">期限アラートはありません。</p>';
+    document.querySelectorAll("[data-stock-plus]").forEach(function (b) { b.addEventListener("click", function () { stockItems[Number(b.getAttribute("data-stock-plus"))].qty++; EQ.set("stock", stockItems); renderStock(); }); });
+    document.querySelectorAll("[data-stock-minus]").forEach(function (b) { b.addEventListener("click", function () { var s = stockItems[Number(b.getAttribute("data-stock-minus"))]; s.qty = Math.max(0, s.qty - 1); EQ.set("stock", stockItems); renderStock(); }); });
+    document.querySelectorAll("[data-stock-del]").forEach(function (b) { b.addEventListener("click", function () { stockItems.splice(Number(b.getAttribute("data-stock-del")), 1); EQ.set("stock", stockItems); renderStock(); }); });
+  }
+  renderStock();
+  $("stockForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    stockItems.push({ name: $("stockName").value.trim(), qty: Number($("stockQty").value) || 0, unit: $("stockUnit").value.trim(), expiry: $("stockExpiry").value });
+    EQ.set("stock", stockItems); renderStock();
+    $("stockForm").reset(); $("stockQty").value = 1;
+  });
+
+  /* ---------- 家族・ペットカード ---------- */
+  var famSaved = EQ.get("family", {});
+  ["famName","famTel","famAddress","famShelter","famMeeting","famPet","famNotes"].forEach(function (id) {
+    if (famSaved[id]) $(id).value = famSaved[id];
+  });
+  function familyText() {
+    function v(id, label) { return label + ": " + ($(id).value.trim() || "（未入力）"); }
+    return "【家族・ペット情報カード（避難所提出用）】\n" + v("famName","代表者氏名") + "\n" + v("famTel","連絡先") + "\n" + v("famAddress","住所") + "\n" + v("famShelter","避難場所") + "\n" + v("famMeeting","集合場所") + "\n" + v("famPet","ペット") + "\n" + v("famNotes","家族構成・配慮事項");
+  }
+  function refreshFamily() { $("familyPreview").textContent = familyText(); }
+  ["famName","famTel","famAddress","famShelter","famMeeting","famPet","famNotes"].forEach(function (id) {
+    $(id).addEventListener("input", refreshFamily);
+  });
+  refreshFamily();
+  $("famSave").addEventListener("click", function () {
+    var data = {};
+    ["famName","famTel","famAddress","famShelter","famMeeting","famPet","famNotes"].forEach(function (id) { data[id] = $(id).value; });
+    EQ.set("family", data); EQ.announce("家族・ペットカードを保存しました。");
+  });
+  $("famCopy").addEventListener("click", function () { EQ.copyText(familyText()).then(function () { EQ.announce("コピーしました。"); }); });
+})();
+</script>
+</body>
 </html>

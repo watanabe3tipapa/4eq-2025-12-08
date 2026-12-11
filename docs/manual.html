@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja" data-font="md">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>防災マニュアル（オフライン版）</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#ea580c" />
+<link rel="stylesheet" href="style.css" />
+<script src="app.js"></script>
+<style>.wrap{max-width:860px;margin:0 auto;padding:1rem} h3{margin-top:1.4rem}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div id="liveRegion" aria-live="polite" style="position:absolute;left:-9999px"></div>
+<main class="wrap" id="main">
+  <a class="back-link btn btn-sm" href="index.html">← ダッシュボードへ戻る</a>
+  <nav class="toc" aria-label="マニュアル目次">
+    <a href="#paper">備えとIT設定</a><a href="#kit72">72時間キット</a><a href="#ages">人数・年齢別リスト</a><a href="#settings">iOS/Android設定</a><a href="#yahoo">Yahoo!防災</a>
+  </nav>
+
+  <section class="card" id="paper" aria-labelledby="paper-h">
+    <h2 id="paper-h">確認しておくこと・準備しておくこと・覚えておくこと</h2>
+    <p class="muted">出典： items/paper.md をHTML化したもの（オフライン閲覧用）。最新版はリポジトリの items/ を確認してください。</p>
+
+    <h3>基本の備え（物理的準備）</h3>
+    <ul>
+      <li>非常持出袋：3日分を想定（飲料水3L/人/日、保存食、常備薬、予備マスク、携帯トイレ、ライト、予備電池、簡易救急セット、現金・重要書類コピー）。</li>
+      <li>家の安全対策：家具の固定、割れ物の落下防止、ガス・電気の元栓・ブレーカー位置を家族で共有。</li>
+      <li>避難計画：避難場所（自治体指定）と自宅周辺の高台・安全ルートを事前確認。集合場所と連絡手段を決める。</li>
+      <li>車両対策：ガソリン満タン（緊急時給油困難を想定）、簡易毛布・工具・携帯充電器。</li>
+    </ul>
+
+    <h3>情報取得・通信（IT活用）</h3>
+    <ul>
+      <li>緊急速報の受信設定：スマホで緊急速報（緊急地震速報・津波警報）の通知を必ずONに。複数機器（家族の端末）で確認。</li>
+      <li>公式情報のフォロー：自治体（市町村）や気象庁の公式アカウント・アプリをブックマーク。通知の優先度を高める。</li>
+      <li>災害情報アプリ：複数のアプリを併用（気象庁、NHK、自治体アプリ、Y!防災速報など）。オフラインでも読めるよう重要ページはスクリーンショット保存。</li>
+      <li>SNS活用のルール：一次情報（自治体・公式）を優先。誤情報拡散を避ける。家族間は既読確認の取れるメッセンジャー（LINE等）を1つに統一。</li>
+      <li>位置情報共有：家族で安否確認しやすいよう、位置共有（Google マップの「位置情報共有」等）を事前に許可しておく。</li>
+      <li>バッテリー確保：モバイルバッテリー（複数回充電できる大容量）、ソーラーチャージャー、車載充電器。電力節約モードを設定。</li>
+      <li>オフライン通信手段：災害時メッシュ通信アプリやトランシーバー、簡易無線の導入を検討。</li>
+    </ul>
+
+    <h3>データと重要情報の保全</h3>
+    <ul>
+      <li>電子データのバックアップ：身分証、健康保険証、保険証券、家族の連絡先をクラウドと外付けUSBに保存（暗号化/パスワード保護）。</li>
+      <li>紙情報のコピー：重要書類は耐水ケースで保管。写真をスマホに保存（オフラインコピーも）。</li>
+      <li>パスワード管理：パスワードマネージャーで重要ログインを管理し、マスターパスワードは家族で共有。</li>
+    </ul>
+
+    <h3>心構えと訓練</h3>
+    <ul>
+      <li>家族での避難訓練：携帯やアプリを使った連絡・集合の練習。夜間想定で電源オフ・暗所対応も。</li>
+      <li>情報の優先順位：最優先は「被害の回避（安全確保）」→「一次公式情報確認」→「家族の安否確認」→「支援・支援要請」。</li>
+    </ul>
+
+    <h3>簡潔チェックリスト（直前に見る）</h3>
+    <ul>
+      <li>スマホ緊急速報ON、バッテリー満、モバイルバッテリー携行、家族の位置共有ON、避難ルート確認、非常持出袋持参、重要書類のコピー携行。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="kit72" aria-labelledby="kit-h">
+    <h2 id="kit-h">家庭用72時間キット（1人分・目安）</h2>
+    <table class="data">
+      <thead><tr><th>項目</th><th>数量</th><th>備考</th></tr></thead>
+      <tbody>
+        <tr><td>飲料水</td><td>9L（3L/日×3日）</td><td>ペットボトル保存。煮沸用小分けを含む</td></tr>
+        <tr><td>非加熱非常食</td><td>3日分（高カロリー）</td><td>保存パン、缶詰、フリーズドライ、エネルギーバー</td></tr>
+        <tr><td>携帯コンロ（カセットボンベ）</td><td>1台＋ボンベ3本</td><td>屋内使用は換気必須</td></tr>
+        <tr><td>モバイルバッテリー（大容量）</td><td>1–2個</td><td>20,000mAh以上推奨。寒冷時は体内に近い場所で保温</td></tr>
+        <tr><td>懐中電灯／ヘッドランプ</td><td>各1</td><td>予備電池も用意</td></tr>
+        <tr><td>予備電池（単三・単四等）</td><td>数セット</td><td>機器に合わせて</td></tr>
+        <tr><td>ラジオ（AM対応・手回しまたは電池式）</td><td>1台</td><td>災害情報受信用</td></tr>
+        <tr><td>毛布／寝袋（冬用）</td><td>1–2</td><td>耐寒温度を確認</td></tr>
+        <tr><td>断熱マット／段ボール</td><td>1枚</td><td>床からの冷気対策</td></tr>
+        <tr><td>保温着（ダウン等）</td><td>上下各1</td><td>重ね着用に複数薄手も</td></tr>
+        <tr><td>予備下着・靴下</td><td>2–3組</td><td>濡れ対策で替えを多めに</td></tr>
+        <tr><td>使い捨てカイロ</td><td>10–20個</td><td>ポイント保温（胸・背中）</td></tr>
+        <tr><td>防寒手袋・帽子・ネックウォーマー</td><td>各1</td><td>風を防ぐもの</td></tr>
+        <tr><td>防災用ヘルメット</td><td>1</td><td>家庭用に軽量型で可</td></tr>
+        <tr><td>救急セット</td><td>1</td><td>包帯・絆創膏・消毒薬・鎮痛剤・常備薬（7日分目安）</td></tr>
+        <tr><td>生理用品・オムツ</td><td>必要量</td><td>家族構成に応じて</td></tr>
+        <tr><td>携帯トイレ</td><td>3日分</td><td>凝固剤・消臭袋付き</td></tr>
+        <tr><td>ビニール袋・ウェットティッシュ</td><td>十分量</td><td>清掃・防水用</td></tr>
+        <tr><td>マルチツール（ナイフ等）</td><td>1</td><td>多機能型</td></tr>
+        <tr><td>ロープ・ガムテープ</td><td>各1</td><td>応急補修用</td></tr>
+        <tr><td>防寒シート（サバイバルシート）</td><td>1–2</td><td>緊急保温用</td></tr>
+        <tr><td>現金（小銭含む）</td><td>数千円</td><td>電子決済不可時に備える</td></tr>
+        <tr><td>保険証・身分証のコピー</td><td>1部防水</td><td>本人確認用</td></tr>
+        <tr><td>地図・筆記用具</td><td>1セット</td><td>電源切れ時の行動計画用</td></tr>
+        <tr><td>携帯電話充電ケーブル（車用含む）</td><td>各1</td><td>充電手段確保のため</td></tr>
+        <tr><td>消毒用アルコール</td><td>小ボトル</td><td>手指の衛生確保</td></tr>
+        <tr><td>マスク</td><td>数枚</td><td>粉塵対策</td></tr>
+        <tr><td>常備薬リスト・連絡先メモ</td><td>1枚</td><td>手書きで保管</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">家族分は人数×必要量で準備。乳幼児・高齢者・ペットは別途必要品を追加。在庫と消費期限はダッシュボードの「備蓄管理ツール」で管理できます。</p>
+  </section>
+
+  <section class="card" id="ages" aria-labelledby="ages-h">
+    <h2 id="ages-h">人数・年齢別の具体的持ち物リスト</h2>
+    <table class="data">
+      <thead><tr><th>項目</th><th>乳幼児（0–2歳）</th><th>子ども（3–12歳）</th><th>成人</th><th>高齢者</th><th>ペット（小型犬・猫）</th></tr></thead>
+      <tbody>
+        <tr><td>飲料水</td><td>1.5〜3L/日（3日分）</td><td>3L/日（3日分）</td><td>3L/日（3日分）</td><td>3L/日（3日分）</td><td>0.5–1L/日（3日分）</td></tr>
+        <tr><td>食料</td><td>粉ミルク・離乳食・哺乳瓶予備</td><td>レトルト・乾パン・栄養バー</td><td>レトルト食品・保存食</td><td>嚥下しやすい保存食</td><td>ドライフード＋ウェット少量</td></tr>
+        <tr><td>服装・防寒</td><td>着替え3組、毛布</td><td>着替え3組、毛布</td><td>着替え3組、防寒具</td><td>厚手の防寒具、毛布</td><td>予備首輪・リード、毛布</td></tr>
+        <tr><td>トイレ・衛生</td><td>おしりふき、オムツ（72時間分）</td><td>携帯トイレ、ウェットティッシュ</td><td>携帯トイレ、除菌シート</td><td>介護用ポータブルトイレ</td><td>排泄袋、消臭シート</td></tr>
+        <tr><td>医薬品</td><td>母子手帳コピー、常用薬、解熱剤（小児用）</td><td>常用薬、体温計</td><td>常用薬、痛み止め、胃薬</td><td>常用薬の予備（2週間分目安）、服薬管理表</td><td>常用薬、ペット用救急セット</td></tr>
+        <tr><td>重要書類</td><td>保険証写し、母子手帳の写真</td><td>健康保険証コピー</td><td>身分証・保険証・通帳コピー</td><td>健康保険証、介護手帳、服薬一覧</td><td>混合ワクチン証明のコピー</td></tr>
+        <tr><td>携帯・充電</td><td>モバイルバッテリー</td><td>モバイルバッテリー</td><td>大容量モバイルバッテリー</td><td>操作しやすい端末orガラケー</td><td>ペット用保冷材（夏）</td></tr>
+        <tr><td>その他</td><td>哺乳瓶消毒タオル、安心アイテム</td><td>おもちゃ・安心アイテム</td><td>携帯工具、ラジオ</td><td>杖固定具、補聴器電池</td><td>キャリー、リード、食器</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" id="settings" aria-labelledby="settings-h">
+    <h2 id="settings-h">iOS・Android別の設定手順 / 推奨アプリ</h2>
+    <h3>緊急速報（地震・津波）</h3>
+    <ul>
+      <li>iOS：「設定」&gt;「通知」&gt;最下部の「政府の緊急速報」をONにする。</li>
+      <li>Android：「設定」&gt;「位置情報」または「アプリと通知」&gt;「緊急アラート」/「セルラー緊急警報」で地震・津波をON（機種ごとに表記差あり）。</li>
+    </ul>
+    <h3>位置情報共有</h3>
+    <ul>
+      <li>Google マップ：メニュー &gt; 「位置情報の共有」&gt; 共有相手を選択 &gt; 期間を設定。</li>
+      <li>iOS（iMessage/「探す」）：「探す」アプリ&gt;自分の位置情報を共有&gt;家族を追加。</li>
+    </ul>
+    <h3>ホーム画面ショートカット / ICE</h3>
+    <ul>
+      <li>iOS：ショートカットアプリで「電話をかける」や「メッセージ送信」を作成しホーム画面に追加。</li>
+      <li>Android：連絡先アプリで該当連絡先を長押しし「ホーム画面に追加」。</li>
+      <li>iOS ICE：ヘルスケアアプリ &gt;「医療情報」&gt; 編集でアレルギー・病歴・緊急連絡先を登録。</li>
+      <li>Android ICE：「設定」&gt;「緊急情報」または「緊急SOS」で医療情報を登録（機種により位置が異なる）。</li>
+    </ul>
+    <h3>推奨アプリ一覧（日本向け）</h3>
+    <ul>
+      <li>公式・速報系：気象庁アプリ、NHK防災速報、市区町村公式アプリ</li>
+      <li>総合防災：Yahoo!防災速報、LINE公式の自治体アカウント</li>
+      <li>オフライン地図・位置共有：Google マップ（オフライン地図）、Maps.me</li>
+      <li>バッテリー管理：AccuBattery（Android）、iOSは組み込み機能活用</li>
+      <li>ドキュメント保管：Google Drive（オフライン同期）、Dropbox、写真アーカイブ</li>
+      <li>健康管理：お薬手帳アプリ</li>
+    </ul>
+  </section>
+
+  <section class="card" id="yahoo" aria-labelledby="yahoo-h">
+    <h2 id="yahoo-h">Yahoo! の主要防災サービス</h2>
+    <p class="muted">出典： items/yahoo.md。アプリ登録を前提としたサービスが多く、最新情報は公式サイトで確認してください。</p>
+    <table class="data">
+      <thead><tr><th>サービス</th><th>主な機能</th><th>公式リンク</th></tr></thead>
+      <tbody>
+        <tr><td>Yahoo!防災速報</td><td>緊急地震速報、津波・洪水・土砂災害等のプッシュ通知／現在地＋国内3地点設定／リアルタイム震度マップ</td><td><a href="https://emg.yahoo.co.jp/" target="_blank" rel="noopener">emg.yahoo.co.jp</a></td></tr>
+        <tr><td>災害マップ</td><td>避難所・給水所・支援拠点、浸水想定、通行止め、ユーザー投稿反映</td><td><a href="https://emg.yahoo.co.jp/map/" target="_blank" rel="noopener">emg.yahoo.co.jp/map</a></td></tr>
+        <tr><td>防災手帳 / 防災タイムライン</td><td>避難場所登録、備蓄チェックリスト、世帯別備蓄量算出、行動タイミング通知</td><td><a href="https://emg.yahoo.co.jp/manual/" target="_blank" rel="noopener">emg.yahoo.co.jp/manual</a></td></tr>
+        <tr><td>自治体情報連携（Lアラート等）</td><td>自治体からの避難指示・避難所開設等の配信</td><td><a href="https://emg.yahoo.co.jp/" target="_blank" rel="noopener">emg.yahoo.co.jp</a></td></tr>
+        <tr><td>ライフライン・インフラ情報</td><td>電気・水道・交通の供給状況、通行止め情報</td><td><a href="https://emg.yahoo.co.jp/map/" target="_blank" rel="noopener">災害マップ内レイヤー</a></td></tr>
+      </tbody>
+    </table>
+    <h3>主要操作の手順（要約）</h3>
+    <ul>
+      <li>通知設定：アプリ設定 &gt; 通知設定 &gt; 災害種別をON/OFF、震度・雨量の閾値を設定 &gt; 現在地＋追加地点（最大3地点）を登録。</li>
+      <li>避難所確認：災害マップ &gt; レイヤ（避難所・給水・浸水想定・通行止め）を表示 &gt; 避難所をタップして開設状況を確認。</li>
+      <li>防災手帳：世帯情報（人数・年齢・ペット等）、避難場所・集合場所を登録し、備蓄リストを確認・更新。</li>
+    </ul>
+  </section>
+  <footer><p>防災マニュアル（オフライン版）｜出典： items/paper.md / 72hr-kit.md / yahoo.md</p></footer>
+</main>
+</body>
+</html>
