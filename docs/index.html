@@ -34,7 +34,7 @@
       </label>
       <label><span data-i18n="fontSize">文字サイズ</span>
         <select id="fontSelect" aria-label="文字サイズ">
-          <option value="sm">小</option><option value="md">中</option><option value="lg">大</option>
+          <option value="sm">小</option><option value="md">中</option><option value="lg">大</option><option value="xl">特大</option>
         </select>
       </label>
       <label><span data-i18n="language">言語 / Language</span>
@@ -115,7 +115,7 @@
         <select id="phoneRegion"></select>
       </label>
       <label>地域の連絡先を追加（例：自治体・ガス・水道）
-        <span style="display:flex;gap:.4rem"><input type="text" id="customName" placeholder="名称" aria-label="追加する連絡先の名称" /><input type="tel" id="customNumber" placeholder="電話番号" aria-label="追加する電話番号" /></span>
+        <span style="display:flex;gap:.4rem;flex-wrap:wrap"><input type="text" id="customName" placeholder="名称" aria-label="追加する連絡先の名称" style="flex:1 1 120px;min-width:0" /><input type="tel" id="customNumber" placeholder="電話番号" aria-label="追加する電話番号" style="flex:1 1 120px;min-width:0" /></span>
       </label>
     </div>
     <div class="row-actions no-print"><button type="button" id="addContactBtn" class="btn-primary">連絡先を追加</button></div>

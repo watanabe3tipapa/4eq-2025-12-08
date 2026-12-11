@@ -21,7 +21,7 @@
 - **家族・ペット情報カード**（避難所提出用テキストの作成・保存・印刷）
 - **現在地・SOS文作成 / バッテリー診断と節電アドバイス / 接続ポーリングと復旧通知**
 - **地域選択による情報最適化**（全国10電力の停電情報・交通情報・都道府県→市区町村の自治体防災リンク）
-- **表示設定**（ダークモード、文字サイズ大中小、多言語：日本語/やさしい日本語/英語/中国語/韓国語（主要UI）、警報レベル配色、音声読み上げ）
+- **表示設定**（ダークモード、文字サイズ小中大特大、多言語：日本語/やさしい日本語/英語/中国語/韓国語（主要UI）、警報レベル配色、音声読み上げ）
 - **通信診断**：接続チェック＋簡易スピードテスト＋**診断履歴ログ**（時系列・テキスト出力）、iPhone/Android診断コード
 - **防災マニュアルのHTML化**（`items/` の内容を [manual.html](https://watanabe3tipapa.github.io/4eq-2025-12-08/manual.html) としてオフライン閲覧可能に）
 
@@ -31,7 +31,7 @@
 
 - 大地震発生時チェッカー（docs/）
   - 簡易な HTML ファイル群で構成されたダッシュボード（PWA 対応）。地震・停電・交通情報、接続・通信診断、チェックリスト等の防災ツール集です。
-  - ダッシュボード（Web）：https://watanabe3tipapa.github.io/4eq-2025-12-08/
+  - [ダッシュボード（Web）](https://watanabe3tipapa.github.io/4eq-2025-12-08/)
 
 - その他ドキュメント（items/）
   - 確認しておくこと・準備しておくこと・覚えておくこと（./items/paper.md）
@@ -62,11 +62,11 @@
 
 ## 関連ツール／参考リンク
 
-- 伝言板テンプレート 1 — https://watanabe3tipapa.github.io/simple-message-board/（REPO: https://github.com/watanabe3tipapa/simple-message-board）
-- 伝言板テンプレート 2 — https://watanabe3tipapa.github.io/lan-message-board/（REPO: https://github.com/watanabe3tipapa/lan-message-board）
-- 防災クロノロジー・ツールキット — https://watanabe3tipapa.github.io/chronology-toolkit/（REPO: https://github.com/watanabe3tipapa/chronology-toolkit）
+- [伝言板テンプレート 1](https://watanabe3tipapa.github.io/simple-message-board/)（[REPO](https://github.com/watanabe3tipapa/simple-message-board)）
+- [伝言板テンプレート 2](https://watanabe3tipapa.github.io/lan-message-board/)（[REPO](https://github.com/watanabe3tipapa/lan-message-board)）
+- [防災クロノロジー・ツールキット](https://watanabe3tipapa.github.io/chronology-toolkit/)（[REPO](https://github.com/watanabe3tipapa/chronology-toolkit)）
 
-適宜追加予定とされています。
+適宜追加予定です。
 
 ---
 
